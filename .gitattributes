@@ -1,0 +1,8 @@
+delivery/快照/** -text
+experiments/evidence/** -text
+network/evidence/** -text
+*.zip binary
+*.docx binary
+*.pdf binary
+*.pcap* binary
+*.png binary

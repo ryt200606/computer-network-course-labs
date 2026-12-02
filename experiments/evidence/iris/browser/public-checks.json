@@ -1,0 +1,52 @@
+{
+  "source": "历史课程页面的两个本地独立浏览器会话；仅保留控件读数与类别。",
+  "checks": [
+    {
+      "label": "A 保留默认输入与 setosa",
+      "passed": true
+    },
+    {
+      "label": "B 的 K=5 且花瓣输入变化、预测 virginica",
+      "passed": true
+    },
+    {
+      "label": "A 独立改 K=1 后 B 的全部控件及预测保持",
+      "passed": true
+    }
+  ],
+  "states": [
+    {
+      "session": "A",
+      "controls": [
+        3,
+        5,
+        3,
+        1.5,
+        0.2
+      ],
+      "prediction": "setosa"
+    },
+    {
+      "session": "B",
+      "controls": [
+        5,
+        5,
+        3,
+        6.9,
+        2.5
+      ],
+      "prediction": "virginica"
+    },
+    {
+      "session": "A after B",
+      "controls": [
+        1,
+        5,
+        3,
+        1.5,
+        0.2
+      ],
+      "prediction": "setosa"
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+[
+  {
+    "id": "01",
+    "title": "Cisco IOS 入门",
+    "group": "Cisco",
+    "version": "1.0",
+    "objective": "分别打开四份重登记录，按时间标出用户名提示、横幅和 EXEC 提示符。",
+    "question": "设备在何时询问 Console 口令，在哪一步进入特权模式？",
+    "steps": [
+      "分别打开四份重登记录，按时间标出用户名提示、横幅和 EXEC 提示符。",
+      "比较保存前后与重启后的回显，区分运行配置和启动配置。"
+    ],
+    "rubric": [
+      "区分线路认证与 enable。",
+      "引用同一次登录内的命令和提示符。"
+    ],
+    "topology": [
+      "配置",
+      "Console",
+      "特权 EXEC"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/01_Cisco/复测补充/0[1-4]B_*.txt",
+      "实验成果_定稿/01_Cisco/证据/01B_配置保存.txt",
+      "实验成果_定稿/01_Cisco/证据/01_重启后.txt"
+    ]
+  },
+  {
+    "id": "02",
+    "title": "配置 Catalyst 1900 交换机",
+    "group": "Cisco",
+    "version": "1.0",
+    "objective": "比较两份连通性日志的目的地址、接口和应答分母。",
+    "question": "同一交换机为什么第一次探测 0/5，而复测可达？",
+    "steps": [
+      "比较两份连通性日志的目的地址、接口和应答分母。",
+      "在最终输出找出两条动态 MAC 及各自端口。"
+    ],
+    "rubric": [
+      "准确引用前后两次结果。",
+      "区分管理 IP 和二层学习表。"
+    ],
+    "topology": [
+      "交换机",
+      "直链接口",
+      "RouterA"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/01_Cisco/证据/02C_*.txt",
+      "实验成果_定稿/01_Cisco/证据/02E_*.txt"
+    ]
+  },
+  {
+    "id": "03",
+    "title": "配置 IP 路由",
+    "group": "Cisco",
+    "version": "1.0",
+    "objective": "比较静态、缺省和动态配置的路由来源。",
+    "question": "从 A 到 C 的两个远端前缀分别通过哪一跳？",
+    "steps": [
+      "比较静态、缺省和动态配置的路由来源。",
+      "从每台最后一次 show ip route 向后核对下一跳和每组探测。"
+    ],
+    "rubric": [
+      "引用最终设备和前缀。",
+      "给出各设备的探测分子与分母。"
+    ],
+    "topology": [
+      "RouterA",
+      "RouterB",
+      "RouterC"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/01_Cisco/复测补充/11_RIP_*.txt",
+      "实验成果_定稿/01_Cisco/复测补充/10_RIP_*.txt",
+      "实验成果_定稿/01_Cisco/证据/03_Static_RouterA.txt",
+      "实验成果_定稿/01_Cisco/证据/03_Default_RouterA.txt",
+      "实验成果_定稿/01_Cisco/证据/03_IGRP_RouterA.txt"
+    ]
+  },
+  {
+    "id": "04",
+    "title": "管理 Cisco 互联网路由器",
+    "group": "Cisco",
+    "version": "1.0",
+    "objective": "定位备份结束、下载结束、最终确认三个独立事件。",
+    "question": "下载和最终擦写确认之后，哪项证据仍然缺失？",
+    "steps": [
+      "定位备份结束、下载结束、最终确认三个独立事件。",
+      "对照最后的 show version、show flash 和 ping。"
+    ],
+    "rubric": [
+      "标出证据所在步骤。",
+      "解释可达性与写后校验的差别。"
+    ],
+    "topology": [
+      "RouterA",
+      "TFTP",
+      "Flash"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/01_Cisco/复测补充/15B*.txt",
+      "实验成果_定稿/01_Cisco/复测补充/17_TFTP*.txt",
+      "实验成果_定稿/01_Cisco/复测补充/18_*.txt",
+      "实验成果_定稿/01_Cisco/复测补充/19_*.txt"
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Wireshark 使用",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "先查看完整帧列表，再仅保留 HTTP 事件。",
+    "question": "如何用显示过滤条件选出两次 GET 及其响应？",
+    "steps": [
+      "先查看完整帧列表，再仅保留 HTTP 事件。",
+      "分别选中 200 和 304，引用对应帧号和抓包名。"
+    ],
+    "rubric": [
+      "过滤表达式对应目标字段。",
+      "帧号和原包匹配。"
+    ],
+    "topology": [
+      "客户端",
+      "TCP",
+      "HTTP 服务"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark/字段日志/实验1-HTTP字段.txt",
+      "实验成果_定稿/02_Wireshark/抓包/实验1-HTTP自抓.pcapng"
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Ethernet II 与 ARP",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "配对 ARP 请求与应答，读出网关 MAC。",
+    "question": "访问另一子网时，请求帧的目的 MAC 属于谁？",
+    "steps": [
+      "配对 ARP 请求与应答，读出网关 MAC。",
+      "在 HTTP 请求帧比较目的 MAC 与目的 IP。"
+    ],
+    "rubric": [
+      "识别下一跳和最终主机。",
+      "列出关联的 ARP 和业务帧。"
+    ],
+    "topology": [
+      "客户端",
+      "路由器",
+      "服务端"
+    ],
+    "scenarios": [
+      "netpath"
+    ],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark/字段日志/实验2-以太网与ARP字段.txt",
+      "实验成果_定稿/02_Wireshark/抓包/实验2-ARP与以太网自抓.pcapng"
+    ]
+  },
+  {
+    "id": "07",
+    "title": "IPv4 协议与分片",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "按四元组与标识分组，换算偏移的八字节单位。",
+    "question": "怎样由分片边界确定完整 UDP 数据报的长度？",
+    "steps": [
+      "按四元组与标识分组，换算偏移的八字节单位。",
+      "核对末片边界和应用载荷；说明缺中间片时哪些字节不可见。"
+    ],
+    "rubric": [
+      "偏移换算正确。",
+      "区分 UDP 长度与应用长度。"
+    ],
+    "topology": [
+      "发送端",
+      "IP 分片",
+      "接收端"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark/字段日志/实验3-IPv4分片字段.txt",
+      "实验成果_定稿/02_Wireshark/抓包/实验3-UDP5000分片自抓.pcapng"
+    ]
+  },
+  {
+    "id": "08",
+    "title": "ICMP 和 DHCP",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "以标识、序号和端点匹配 ICMP 请求应答与超时引用。",
+    "question": "如何认出超时报文引用的探针，以及一次完整租约周期？",
+    "steps": [
+      "以标识、序号和端点匹配 ICMP 请求应答与超时引用。",
+      "按客户端和事务号还原分配、续租、释放与再申请。"
+    ],
+    "rubric": [
+      "指出哪一轮得到 ACK。",
+      "区分缺应答和显式拒绝。"
+    ],
+    "topology": [
+      "客户端",
+      "路由器",
+      "DHCP 服务"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark/复测补充/W4-*字段.tsv",
+      "实验成果_定稿/02_Wireshark/复测补充/W4-*.pcapng",
+      "实验成果_定稿/02_Wireshark/复测补充/W4-DHCP命令与状态.txt"
+    ]
+  },
+  {
+    "id": "09",
+    "title": "TCP",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "在选定 TCP 流内列出握手的相对序号与确认号。",
+    "question": "ACK 的增长量确认了哪些字节？",
+    "steps": [
+      "在选定 TCP 流内列出握手的相对序号与确认号。",
+      "对照相同字节区间的重复传送，识别挥手和累计确认。"
+    ],
+    "rubric": [
+      "按流引用帧号。",
+      "正确处理 SYN/FIN 与重复字节。"
+    ],
+    "topology": [
+      "发起方",
+      "TCP 流",
+      "响应方"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark/字段日志/实验5-TCP字段.txt",
+      "实验成果_定稿/02_Wireshark/抓包/tcp.pcapng"
+    ]
+  },
+  {
+    "id": "10",
+    "title": "UDP 与 TCP 对比",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "比较两个应用的发送/接收长度。",
+    "question": "同样的 1000 字节载荷，两种协议各增加了哪些开销？",
+    "steps": [
+      "比较两个应用的发送/接收长度。",
+      "按方向读取帧长、IP 长度、传输层和有效载荷，确认重复 ACK 的处理。"
+    ],
+    "rubric": [
+      "注明统计层和字节单位。",
+      "区分帧数与应用消息数。"
+    ],
+    "topology": [
+      "发送端",
+      "TCP / UDP",
+      "接收端"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark/字段日志/实验6-UDP及开销字段.txt",
+      "实验成果_定稿/02_Wireshark/抓包/实验6-TCP与UDP对照自抓.pcapng"
+    ]
+  },
+  {
+    "id": "11",
+    "title": "HTTP",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "按资源和流配对 ETag、条件请求与响应。",
+    "question": "浏览器再次获取同一资源时为什么会返回 304？",
+    "steps": [
+      "按资源和流配对 ETag、条件请求与响应。",
+      "对比重定向和长响应重组的抓包或导出字段。"
+    ],
+    "rubric": [
+      "引用两轮请求与响应。",
+      "解释实体是否重新发送。"
+    ],
+    "topology": [
+      "请求",
+      "缓存校验",
+      "响应"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark/字段日志/实验7-HTTP字段.txt",
+      "实验成果_定稿/02_Wireshark/抓包/实验7-受控HTTP自抓.pcapng",
+      "实验成果_定稿/02_Wireshark/字段日志/实验7-受控HTTP客户端.txt"
+    ]
+  },
+  {
+    "id": "12",
+    "title": "DNS",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "以端点、事务号、名称和类型筛选。",
+    "question": "同一名称的 A、AAAA 查询如何与各自应答配对？",
+    "steps": [
+      "以端点、事务号、名称和类型筛选。",
+      "比较有应答但无对应记录与查询未得到应答。"
+    ],
+    "rubric": [
+      "指出查询键。",
+      "写出响应码、应答数或超时依据。"
+    ],
+    "topology": [
+      "客户端",
+      "解析器",
+      "资源记录"
+    ],
+    "scenarios": [
+      "dns",
+      "netpath"
+    ],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark/字段日志/实验8-DNS及HTTP字段.txt",
+      "实验成果_定稿/02_Wireshark/抓包/实验8-DNS自抓.pcapng"
+    ]
+  },
+  {
+    "id": "13",
+    "title": "FTP",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "从被动模式应答读出数据端口并联系控制命令。",
+    "question": "哪个数据连接承载了 RETR 的文件内容？",
+    "steps": [
+      "从被动模式应答读出数据端口并联系控制命令。",
+      "核对客户端 131072 字节与文件摘要。"
+    ],
+    "rubric": [
+      "控制流与数据流对应。",
+      "按交付字节核算文件。"
+    ],
+    "topology": [
+      "控制连接",
+      "被动端口",
+      "文件"
+    ],
+    "scenarios": [],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark_应用层补充/证据/FTP_隔离字段.tsv",
+      "实验成果_定稿/02_Wireshark_应用层补充/证据/ftp-客户端.txt",
+      "实验成果_定稿/02_Wireshark_应用层补充/证据/ftp-隔离实测.pcapng"
+    ]
+  },
+  {
+    "id": "14",
+    "title": "SMTP 与 POP3",
+    "group": "Wireshark",
+    "version": "1.0",
+    "objective": "在投递与取回记录中定位 Message-ID 和正文。",
+    "question": "怎样证明取回的正是本轮发送的邮件？",
+    "steps": [
+      "在投递与取回记录中定位 Message-ID 和正文。",
+      "说明点号转义，比较不同邮件时用唯一标识定位。"
+    ],
+    "rubric": [
+      "引用投递与取回两侧。",
+      "核对标识与正文。"
+    ],
+    "topology": [
+      "SMTP",
+      "邮箱",
+      "POP3"
+    ],
+    "scenarios": [
+      "mail"
+    ],
+    "evidence": [
+      "实验成果_定稿/02_Wireshark_应用层补充/证据/SMTP和POP3_隔离字段.tsv",
+      "实验成果_定稿/02_Wireshark_应用层补充/证据/mail-客户端.txt",
+      "实验成果_定稿/02_Wireshark_应用层补充/证据/邮件_服务端留档.eml",
+      "实验成果_定稿/02_Wireshark_应用层补充/证据/mail-隔离实测.pcapng"
+    ]
+  },
+  {
+    "id": "15",
+    "title": "Python Web 服务器",
+    "group": "网络开发",
+    "version": "1.0",
+    "objective": "对照 GET、HEAD 和错误状态的双系统记录。",
+    "question": "两个合法请求近乎同时到达时，后一个在哪个阶段等待？",
+    "steps": [
+      "对照 GET、HEAD 和错误状态的双系统记录。",
+      "在本机运行有界并发与串行对照，引用各自响应时间。"
+    ],
+    "rubric": [
+      "保留协议回归。",
+      "根据请求时序定位等待。"
+    ],
+    "topology": [
+      "客户端 A / B",
+      "Socket",
+      "响应"
+    ],
+    "scenarios": [
+      "web"
+    ],
+    "evidence": [
+      "实验成果_定稿/03_网络开发/01_Web服务器/证据/*_协议复测.log"
+    ]
+  },
+  {
+    "id": "16",
+    "title": "Java UDP 组播",
+    "group": "网络开发",
+    "version": "1.0",
+    "objective": "对照入组、离组的 IGMP 记录与 UDP 数据帧。",
+    "question": "为什么链路可见一个包，异组接收应用仍然超时？",
+    "steps": [
+      "对照入组、离组的 IGMP 记录与 UDP 数据帧。",
+      "按运行和序号检查实际交付、重复与丢失。"
+    ],
+    "rubric": [
+      "区分链路可见与应用交付。",
+      "标明命名空间或虚机条件。"
+    ],
+    "topology": [
+      "发送者",
+      "组地址",
+      "接收成员"
+    ],
+    "scenarios": [
+      "multicast"
+    ],
+    "evidence": [
+      "实验成果_定稿/03_网络开发/02_Java组播/QEMU组播字段.tsv",
+      "实验成果_定稿/03_网络开发/02_Java组播/QEMU-?同组.txt",
+      "实验成果_定稿/03_网络开发/02_Java组播/QEMU-B异组.txt",
+      "实验成果_定稿/03_网络开发/02_Java组播/组播双虚拟机.pcap"
+    ]
+  },
+  {
+    "id": "17",
+    "title": "Java HTTP 吞吐量与延迟测量",
+    "group": "网络开发",
+    "version": "1.0",
+    "objective": "先复算两档限速下五次请求的中位有效吞吐。",
+    "question": "同一个 8 MiB 文件为何下载变慢？",
+    "steps": [
+      "先复算两档限速下五次请求的中位有效吞吐。",
+      "选择现场场景，改变等待或链路速率并从应用、服务端与链路分别举证。"
+    ],
+    "rubric": [
+      "写明计时起止点和单位。",
+      "保留失败次数并引用原始样本。"
+    ],
+    "topology": [
+      "Java 客户端",
+      "受控链路",
+      "HTTP 服务"
+    ],
+    "scenarios": [
+      "http",
+      "shaping"
+    ],
+    "evidence": [
+      "实验成果_定稿/03_网络开发/03_Java_HTTP测量/整形链路证据/*.log",
+      "实验成果_定稿/03_网络开发/03_Java_HTTP测量/复测补充/受控超时与继续测量.txt"
+    ]
+  },
+  {
+    "id": "18",
+    "title": "Streamlit 应用",
+    "group": "网络开发",
+    "version": "1.0",
+    "objective": "核对教师程序摘要、相同输入及 K=1/3/15 的结果。",
+    "question": "固定花朵特征后，仅改变 K 会改变哪些观测量？",
+    "steps": [
+      "核对教师程序摘要、相同输入及 K=1/3/15 的结果。",
+      "打开独立会话改变参数，比较两个网络实验结果，验证作答隔离。"
+    ],
+    "rubric": [
+      "固定特征并记录模型参数。",
+      "区分预测类别、准确率与会话状态。"
+    ],
+    "topology": [
+      "浏览器",
+      "会话",
+      "模型与结果"
+    ],
+    "scenarios": [
+      "iris"
+    ],
+    "evidence": [
+      "实验成果_定稿/03_网络开发/04_Streamlit/复测补充/Iris_K单变量结果.json",
+      "实验成果_定稿/03_网络开发/04_Streamlit/复测补充/AppTest_K*_state.json"
+    ]
+  },
+  {
+    "id": "19",
+    "title": "三节点 Wi-Fi 仿真",
+    "group": "ns-3",
+    "version": "1.0",
+    "objective": "复核两节点广播的双侧单包，再查看三节点冷、热五包。",
+    "question": "首包和稳态 RTT 相差多少，丢失一包后如何继续配对？",
+    "steps": [
+      "复核两节点广播的双侧单包，再查看三节点冷、热五包。",
+      "按业务序号配对 RTT，分别记录首包、稳态、重复、丢失和乱序。"
+    ],
+    "rubric": [
+      "区分两节点与三节点。",
+      "引用观测位置与仿真运行条件。"
+    ],
+    "topology": [
+      "客户端",
+      "Ad hoc 信道",
+      "回显节点"
+    ],
+    "scenarios": [
+      "wifi"
+    ],
+    "evidence": [
+      "实验成果_定稿/04_ns3选做/证据/wifi-demo.log",
+      "实验成果_定稿/04_ns3选做/证据/ARP预热对照/wifi-demo.log",
+      "实验成果_定稿/04_ns3选做/复测补充/node-*-udp.csv",
+      "实验成果_定稿/04_ns3选做/复测补充/run.log"
+    ]
+  }
+]

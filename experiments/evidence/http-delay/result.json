@@ -1,0 +1,78 @@
+{
+  "source": "本机受控 HTTP 实测 · Java 17",
+  "assertions": [
+    {
+      "label": "complete 每轮唯一终态与退出码",
+      "passed": true,
+      "detail": "complete.jsonl，进程返回 0"
+    },
+    {
+      "label": "unknown 每轮唯一终态与退出码",
+      "passed": true,
+      "detail": "unknown.jsonl，进程返回 0"
+    },
+    {
+      "label": "truncated 每轮唯一终态与退出码",
+      "passed": true,
+      "detail": "truncated.jsonl，进程返回 1"
+    },
+    {
+      "label": "mixed 每轮唯一终态与退出码",
+      "passed": true,
+      "detail": "mixed.jsonl，进程返回 1"
+    },
+    {
+      "label": "header-delay 每轮唯一终态与退出码",
+      "passed": true,
+      "detail": "header-delay.jsonl，进程返回 0"
+    },
+    {
+      "label": "成功响应包含指定的首部等待",
+      "passed": true,
+      "detail": "header-delay.jsonl，首部和首个正文字节计时均从请求开始"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "请求总数",
+      "value": 7,
+      "unit": "次"
+    },
+    {
+      "label": "完整成功",
+      "value": 5,
+      "unit": "次"
+    },
+    {
+      "label": "受控失败",
+      "value": 2,
+      "unit": "次"
+    },
+    {
+      "label": "设置的首部等待",
+      "value": 180,
+      "unit": "ms"
+    },
+    {
+      "label": "无延迟首部到达",
+      "value": 60.7639,
+      "unit": "ms"
+    },
+    {
+      "label": "延迟首部到达",
+      "value": 366.9737,
+      "unit": "ms"
+    },
+    {
+      "label": "无延迟首个正文字节",
+      "value": 60.8155,
+      "unit": "ms"
+    },
+    {
+      "label": "延迟后首个正文字节",
+      "value": 367.2209,
+      "unit": "ms"
+    }
+  ],
+  "status": "passed"
+}

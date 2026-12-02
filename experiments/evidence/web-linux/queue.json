@@ -1,0 +1,7 @@
+{
+  "workers": 4,
+  "serial_ms": 554.9665510000068,
+  "concurrent_ms": 2.935193999974217,
+  "serial_early": false,
+  "concurrent_early": true
+}

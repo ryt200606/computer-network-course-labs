@@ -1,0 +1,242 @@
+[
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 20,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 2500000
+        }
+      }
+    ]
+  },
+  {
+    "rate_mbps": 10,
+    "state": [
+      {
+        "kind": "tbf",
+        "root": true,
+        "options": {
+          "rate": 1250000
+        }
+      }
+    ]
+  }
+]
