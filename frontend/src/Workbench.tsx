@@ -545,7 +545,7 @@ export function Workbench({
               {busy
                 ? "正在创建…"
                 : scenario === "replay"
-                  ? "运行归档核验"
+                  ? "复核已有数据"
                   : "开始现场实验"}
               　→
             </button>

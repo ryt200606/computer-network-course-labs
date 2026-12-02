@@ -95,7 +95,7 @@ export const prettyGroup: Record<string, string> = {
   "ns-3": "无线仿真",
 };
 export const sceneNames: Record<string, string> = {
-  replay: "归档回放",
+  replay: "已有数据复核",
   http: "Java 受控 HTTP",
   shaping: "双点限速实测",
   dns: "DNS 四条件短测",
