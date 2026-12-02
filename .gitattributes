@@ -1,3 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
 delivery/快照/** -text
 experiments/evidence/** -text
 network/evidence/** -text

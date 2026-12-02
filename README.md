@@ -40,6 +40,8 @@ npm.cmd --prefix frontend run build
 .\.venv\Scripts\python.exe -m backend.cli serve --host 127.0.0.1 --port 8765
 ```
 
+实验 07 的分片练习允许忽略一个分片并定位字节缺口，实验 09 的时间线可以从 ACK 回溯已确认的正文区间。公开构造样例与教师原始包会显示各自的数据来源。
+
 打开 `http://127.0.0.1:8765`。个人模式自动进入本地教师工作区。选题后先写预测，再选择场景。每次结果都带运行编号；点开指标、原始文件和报文字段可继续核对。使用“运行与对照”并排查看两次同题同场景的参数与结果。停止时在服务窗口按 Ctrl+C。
 
 Linux/macOS 可用 `python3 -m venv .venv` 和 `.venv/bin/python -m pip install -r backend/requirements.txt python-docx` 安装核心及 Word 导出依赖，使用 `npm` 构建前端。在 Linux 或 WSL 安装对应工具后可运行网络命名空间场景。班级模式使用 PostgreSQL，同机教师和不同学生分别登录，教师发布作业、查看证据并评分。本课程的班级验收使用同一宿主上的独立浏览器会话。[班级部署与接口](backend/README.md)

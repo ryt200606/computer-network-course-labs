@@ -1,3 +1,4 @@
+import type { PacketAnalysisData } from "./packetRanges";
 export type Lab = {
   id: string;
   title: string;
@@ -33,6 +34,7 @@ export type Observation = {
   fields: Record<string, string>;
 };
 export type Result = {
+  packet_analysis?: PacketAnalysisData;
   source?: string;
   assertions?: Assertion[];
   metrics?: Metric[];

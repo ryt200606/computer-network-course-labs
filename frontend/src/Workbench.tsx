@@ -1,3 +1,4 @@
+import { PacketAnalysis } from "./PacketAnalysis";
 import { useEffect, useState, useRef } from "react";
 import {
   api,
@@ -296,6 +297,7 @@ export function ResultView({
           </div>
         </section>
       )}
+      <PacketAnalysis analysis={result.packet_analysis} />
       <Packets rows={result.observations || []} open={show} />
       <section className="panel">
         <div className="sectionhead">
