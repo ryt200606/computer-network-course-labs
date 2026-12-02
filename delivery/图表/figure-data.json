@@ -1,0 +1,623 @@
+{
+  "http": {
+    "source": {
+      "path": "network/evidence/shaping/measurements.jsonl",
+      "sha256": "4c44d4ac3730b10a47ecf359376fca72e265c035ab1f70251847f5c9adb540c1"
+    },
+    "observation": "受控隔离网络实测",
+    "formula": "应用正文完整字节数 × 8 / (整次请求耗时 ms × 1000)，单位 Mbit/s；按相同 server 与 pair 求 20/10 倍数，再取十个倍数的中位数。",
+    "body_sha256": "7d212b9c884f5c77896de960ae17cc341cda43b14d6a971f34ca29ebd4badf7f",
+    "samples": 40,
+    "pairs_per_server": 10,
+    "groups": {
+      "course": {
+        "sample_pairs": [
+          {
+            "pair": 1,
+            "low": {
+              "line": 1,
+              "bytes": 8388608,
+              "total_ms": 7049.767274,
+              "mbps": 9.519302041005218
+            },
+            "high": {
+              "line": 4,
+              "bytes": 8388608,
+              "total_ms": 3540.448915,
+              "mbps": 18.954902502808743
+            },
+            "ratio": 1.9912071726644305
+          },
+          {
+            "pair": 2,
+            "low": {
+              "line": 7,
+              "bytes": 8388608,
+              "total_ms": 7053.283093,
+              "mbps": 9.514556996386817
+            },
+            "high": {
+              "line": 5,
+              "bytes": 8388608,
+              "total_ms": 3545.844351,
+              "mbps": 18.926060299593786
+            },
+            "ratio": 1.9891688395771885
+          },
+          {
+            "pair": 3,
+            "low": {
+              "line": 9,
+              "bytes": 8388608,
+              "total_ms": 7059.156904,
+              "mbps": 9.506640086434889
+            },
+            "high": {
+              "line": 12,
+              "bytes": 8388608,
+              "total_ms": 3587.35021,
+              "mbps": 18.707084636712956
+            },
+            "ratio": 1.9677914033377855
+          },
+          {
+            "pair": 4,
+            "low": {
+              "line": 16,
+              "bytes": 8388608,
+              "total_ms": 7060.906429,
+              "mbps": 9.504284566691856
+            },
+            "high": {
+              "line": 13,
+              "bytes": 8388608,
+              "total_ms": 3576.545992,
+              "mbps": 18.763595980621744
+            },
+            "ratio": 1.9742249770571383
+          },
+          {
+            "pair": 5,
+            "low": {
+              "line": 18,
+              "bytes": 8388608,
+              "total_ms": 7051.413475,
+              "mbps": 9.517079694436724
+            },
+            "high": {
+              "line": 20,
+              "bytes": 8388608,
+              "total_ms": 3536.290671,
+              "mbps": 18.97719114278092
+            },
+            "ratio": 1.9940141043343549
+          },
+          {
+            "pair": 6,
+            "low": {
+              "line": 23,
+              "bytes": 8388608,
+              "total_ms": 7050.923436,
+              "mbps": 9.517741131234148
+            },
+            "high": {
+              "line": 21,
+              "bytes": 8388608,
+              "total_ms": 3573.062684,
+              "mbps": 18.781888238488012
+            },
+            "ratio": 1.9733556502027492
+          },
+          {
+            "pair": 7,
+            "low": {
+              "line": 26,
+              "bytes": 8388608,
+              "total_ms": 7055.141408,
+              "mbps": 9.512050874544284
+            },
+            "high": {
+              "line": 27,
+              "bytes": 8388608,
+              "total_ms": 3552.5723,
+              "mbps": 18.890217660031862
+            },
+            "ratio": 1.985924792579169
+          },
+          {
+            "pair": 8,
+            "low": {
+              "line": 32,
+              "bytes": 8388608,
+              "total_ms": 7056.72302,
+              "mbps": 9.509918953854589
+            },
+            "high": {
+              "line": 30,
+              "bytes": 8388608,
+              "total_ms": 3546.325638,
+              "mbps": 18.923491763110334
+            },
+            "ratio": 1.989868878476636
+          },
+          {
+            "pair": 9,
+            "low": {
+              "line": 34,
+              "bytes": 8388608,
+              "total_ms": 7049.038671,
+              "mbps": 9.520285975460498
+            },
+            "high": {
+              "line": 35,
+              "bytes": 8388608,
+              "total_ms": 3549.007195,
+              "mbps": 18.909193561102374
+            },
+            "ratio": 1.9862001635079805
+          },
+          {
+            "pair": 10,
+            "low": {
+              "line": 39,
+              "bytes": 8388608,
+              "total_ms": 7058.7575,
+              "mbps": 9.507177998394193
+            },
+            "high": {
+              "line": 38,
+              "bytes": 8388608,
+              "total_ms": 3541.353965,
+              "mbps": 18.950058272415593
+            },
+            "ratio": 1.9932369285203608
+          }
+        ],
+        "median_10": 9.51330393546555,
+        "median_20": 18.916342662106352,
+        "median_ratio": 1.9876845015425846
+      },
+      "reference": {
+        "sample_pairs": [
+          {
+            "pair": 1,
+            "low": {
+              "line": 2,
+              "bytes": 8388608,
+              "total_ms": 7064.887279,
+              "mbps": 9.49892919020485
+            },
+            "high": {
+              "line": 3,
+              "bytes": 8388608,
+              "total_ms": 3542.383378,
+              "mbps": 18.94455140479151
+            },
+            "ratio": 1.9943881068538591
+          },
+          {
+            "pair": 2,
+            "low": {
+              "line": 8,
+              "bytes": 8388608,
+              "total_ms": 7057.449002,
+              "mbps": 9.508940692448803
+            },
+            "high": {
+              "line": 6,
+              "bytes": 8388608,
+              "total_ms": 3541.008719,
+              "mbps": 18.951905890520344
+            },
+            "ratio": 1.9930617408909013
+          },
+          {
+            "pair": 3,
+            "low": {
+              "line": 10,
+              "bytes": 8388608,
+              "total_ms": 7070.483523,
+              "mbps": 9.491410846471469
+            },
+            "high": {
+              "line": 11,
+              "bytes": 8388608,
+              "total_ms": 3632.464269,
+              "mbps": 18.474748553679444
+            },
+            "ratio": 1.9464702194982555
+          },
+          {
+            "pair": 4,
+            "low": {
+              "line": 15,
+              "bytes": 8388608,
+              "total_ms": 7052.60227,
+              "mbps": 9.515475484200245
+            },
+            "high": {
+              "line": 14,
+              "bytes": 8388608,
+              "total_ms": 3539.476835,
+              "mbps": 18.960108266960873
+            },
+            "ratio": 1.9925550014229718
+          },
+          {
+            "pair": 5,
+            "low": {
+              "line": 17,
+              "bytes": 8388608,
+              "total_ms": 7053.913442,
+              "mbps": 9.513706760338781
+            },
+            "high": {
+              "line": 19,
+              "bytes": 8388608,
+              "total_ms": 3544.461868,
+              "mbps": 18.93344222598927
+            },
+            "ratio": 1.9901225361412185
+          },
+          {
+            "pair": 6,
+            "low": {
+              "line": 24,
+              "bytes": 8388608,
+              "total_ms": 7065.766503,
+              "mbps": 9.49774719720879
+            },
+            "high": {
+              "line": 22,
+              "bytes": 8388608,
+              "total_ms": 3603.742599,
+              "mbps": 18.62199148702296
+            },
+            "ratio": 1.9606745789670643
+          },
+          {
+            "pair": 7,
+            "low": {
+              "line": 25,
+              "bytes": 8388608,
+              "total_ms": 7043.451947,
+              "mbps": 9.527837274247823
+            },
+            "high": {
+              "line": 28,
+              "bytes": 8388608,
+              "total_ms": 3541.733057,
+              "mbps": 18.948029939005085
+            },
+            "ratio": 1.9887020940437863
+          },
+          {
+            "pair": 8,
+            "low": {
+              "line": 31,
+              "bytes": 8388608,
+              "total_ms": 7055.01926,
+              "mbps": 9.512215562682957
+            },
+            "high": {
+              "line": 29,
+              "bytes": 8388608,
+              "total_ms": 3547.764716,
+              "mbps": 18.91581583675686
+            },
+            "ratio": 1.9885814941962459
+          },
+          {
+            "pair": 9,
+            "low": {
+              "line": 33,
+              "bytes": 8388608,
+              "total_ms": 7048.88944,
+              "mbps": 9.520487528032502
+            },
+            "high": {
+              "line": 36,
+              "bytes": 8388608,
+              "total_ms": 3541.800264,
+              "mbps": 18.94767039296827
+            },
+            "ratio": 1.9901995918988387
+          },
+          {
+            "pair": 10,
+            "low": {
+              "line": 40,
+              "bytes": 8388608,
+              "total_ms": 7065.044797,
+              "mbps": 9.498717407778669
+            },
+            "high": {
+              "line": 37,
+              "bytes": 8388608,
+              "total_ms": 3544.450425,
+              "mbps": 18.933503351228282
+            },
+            "ratio": 1.9932694634881232
+          }
+        ],
+        "median_10": 9.51057812756588,
+        "median_20": 18.939027378009897,
+        "median_ratio": 1.9901610640200285
+      }
+    }
+  },
+  "wifi": {
+    "observation": "ns-3 仿真",
+    "seed": 1,
+    "run_values": [
+      1,
+      2
+    ],
+    "packets": 30,
+    "formula": "同一序号的 RTT=(应用 RX 模拟时间 µs − 应用 TX 模拟时间 µs)/1000；seq=0 为每组首包，seq=1..4 为后续四包。",
+    "groups": [
+      {
+        "run": 1,
+        "mode": "cold",
+        "source": {
+          "path": "experiments/evidence/wifi/cold/callbacks.csv",
+          "sha256": "75e1effd26844f83b04f1a27c2c866a6513536c7c0854d9d951f99f58a12f695"
+        },
+        "samples": [
+          {
+            "seq": 0,
+            "tx_us": 2000000,
+            "rx_us": 2006756,
+            "rtt_ms": 6.756
+          },
+          {
+            "seq": 1,
+            "tx_us": 3000000,
+            "rx_us": 3000480,
+            "rtt_ms": 0.48
+          },
+          {
+            "seq": 2,
+            "tx_us": 4000000,
+            "rx_us": 4000484,
+            "rtt_ms": 0.484
+          },
+          {
+            "seq": 3,
+            "tx_us": 5000000,
+            "rx_us": 5000488,
+            "rtt_ms": 0.488
+          },
+          {
+            "seq": 4,
+            "tx_us": 6000000,
+            "rx_us": 6000472,
+            "rtt_ms": 0.472
+          }
+        ],
+        "first_ms": 6.756,
+        "later_median_ms": 0.482
+      },
+      {
+        "run": 1,
+        "mode": "traffic-warm",
+        "source": {
+          "path": "experiments/evidence/wifi/traffic-warm/callbacks.csv",
+          "sha256": "6cca6bc05dfeb356f923f53d32228e657473bf7299988959e9c176b3d989d3b3"
+        },
+        "samples": [
+          {
+            "seq": 0,
+            "tx_us": 2000000,
+            "rx_us": 2000480,
+            "rtt_ms": 0.48
+          },
+          {
+            "seq": 1,
+            "tx_us": 3000000,
+            "rx_us": 3000484,
+            "rtt_ms": 0.484
+          },
+          {
+            "seq": 2,
+            "tx_us": 4000000,
+            "rx_us": 4000488,
+            "rtt_ms": 0.488
+          },
+          {
+            "seq": 3,
+            "tx_us": 5000000,
+            "rx_us": 5000472,
+            "rtt_ms": 0.472
+          },
+          {
+            "seq": 4,
+            "tx_us": 6000000,
+            "rx_us": 6000476,
+            "rtt_ms": 0.476
+          }
+        ],
+        "first_ms": 0.48,
+        "later_median_ms": 0.48
+      },
+      {
+        "run": 1,
+        "mode": "arp-only",
+        "source": {
+          "path": "experiments/evidence/wifi/arp-only/callbacks.csv",
+          "sha256": "9760b9983931a38373a61ef174bfe7c022465d6b72e7268dc311ed1730507732"
+        },
+        "samples": [
+          {
+            "seq": 0,
+            "tx_us": 2000000,
+            "rx_us": 2002920,
+            "rtt_ms": 2.92
+          },
+          {
+            "seq": 1,
+            "tx_us": 3000000,
+            "rx_us": 3000480,
+            "rtt_ms": 0.48
+          },
+          {
+            "seq": 2,
+            "tx_us": 4000000,
+            "rx_us": 4000484,
+            "rtt_ms": 0.484
+          },
+          {
+            "seq": 3,
+            "tx_us": 5000000,
+            "rx_us": 5000488,
+            "rtt_ms": 0.488
+          },
+          {
+            "seq": 4,
+            "tx_us": 6000000,
+            "rx_us": 6000472,
+            "rtt_ms": 0.472
+          }
+        ],
+        "first_ms": 2.92,
+        "later_median_ms": 0.482
+      },
+      {
+        "run": 2,
+        "mode": "cold",
+        "source": {
+          "path": "experiments/evidence/wifi/run2-cold/callbacks.csv",
+          "sha256": "754dedf67a53e65ad5ec3df30502243a0a3d7e96bf6e93a2876dac488351e7cd"
+        },
+        "samples": [
+          {
+            "seq": 0,
+            "tx_us": 2000000,
+            "rx_us": 2014916,
+            "rtt_ms": 14.916
+          },
+          {
+            "seq": 1,
+            "tx_us": 3000000,
+            "rx_us": 3000480,
+            "rtt_ms": 0.48
+          },
+          {
+            "seq": 2,
+            "tx_us": 4000000,
+            "rx_us": 4000484,
+            "rtt_ms": 0.484
+          },
+          {
+            "seq": 3,
+            "tx_us": 5000000,
+            "rx_us": 5000488,
+            "rtt_ms": 0.488
+          },
+          {
+            "seq": 4,
+            "tx_us": 6000000,
+            "rx_us": 6000472,
+            "rtt_ms": 0.472
+          }
+        ],
+        "first_ms": 14.916,
+        "later_median_ms": 0.482
+      },
+      {
+        "run": 2,
+        "mode": "traffic-warm",
+        "source": {
+          "path": "experiments/evidence/wifi/run2-traffic-warm/callbacks.csv",
+          "sha256": "6cca6bc05dfeb356f923f53d32228e657473bf7299988959e9c176b3d989d3b3"
+        },
+        "samples": [
+          {
+            "seq": 0,
+            "tx_us": 2000000,
+            "rx_us": 2000480,
+            "rtt_ms": 0.48
+          },
+          {
+            "seq": 1,
+            "tx_us": 3000000,
+            "rx_us": 3000484,
+            "rtt_ms": 0.484
+          },
+          {
+            "seq": 2,
+            "tx_us": 4000000,
+            "rx_us": 4000488,
+            "rtt_ms": 0.488
+          },
+          {
+            "seq": 3,
+            "tx_us": 5000000,
+            "rx_us": 5000472,
+            "rtt_ms": 0.472
+          },
+          {
+            "seq": 4,
+            "tx_us": 6000000,
+            "rx_us": 6000476,
+            "rtt_ms": 0.476
+          }
+        ],
+        "first_ms": 0.48,
+        "later_median_ms": 0.48
+      },
+      {
+        "run": 2,
+        "mode": "arp-only",
+        "source": {
+          "path": "experiments/evidence/wifi/run2-arp-only/callbacks.csv",
+          "sha256": "9760b9983931a38373a61ef174bfe7c022465d6b72e7268dc311ed1730507732"
+        },
+        "samples": [
+          {
+            "seq": 0,
+            "tx_us": 2000000,
+            "rx_us": 2002920,
+            "rtt_ms": 2.92
+          },
+          {
+            "seq": 1,
+            "tx_us": 3000000,
+            "rx_us": 3000480,
+            "rtt_ms": 0.48
+          },
+          {
+            "seq": 2,
+            "tx_us": 4000000,
+            "rx_us": 4000484,
+            "rtt_ms": 0.484
+          },
+          {
+            "seq": 3,
+            "tx_us": 5000000,
+            "rx_us": 5000488,
+            "rtt_ms": 0.488
+          },
+          {
+            "seq": 4,
+            "tx_us": 6000000,
+            "rx_us": 6000472,
+            "rtt_ms": 0.472
+          }
+        ],
+        "first_ms": 2.92,
+        "later_median_ms": 0.482
+      }
+    ]
+  },
+  "rendered": {
+    "17-限速配对.png": {
+      "dpi": 300,
+      "sha256": "1f647a043be4acca37e23ea3d5dbb875df8d937626b08cb0b231ee0992a7cd35"
+    },
+    "19-无线RTT.png": {
+      "dpi": 300,
+      "sha256": "ea459759306e15858baa5465a198858ebdfbf3c1e50e3713a10c3bedf45f6dc4"
+    }
+  }
+}

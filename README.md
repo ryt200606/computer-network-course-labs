@@ -19,10 +19,21 @@ python tools/summarize_rates.py
 
 每个服务端各有 10 对测量，相邻轮次交替高低档的顺序。每行的有效吞吐量等于实读正文的位数除以整次请求耗时。脚本重新计算每一行，检查重复轮次、正文长度、内容摘要及失败数，再统计中位数。原报告里 **9.563065 / 19.119988 Mbit/s** 来自更早批次，每档各五次。两批结果可分别复核。[40 条原始数值](network/evidence/shaping/measurements.jsonl) · [标准库复算脚本](tools/summarize_rates.py)
 
+![实验17逐轮限速与配对吞吐比](delivery/图表/17-限速配对.png)
+
 还可直接检查两份独立证据：
 
 - 打开三行 Java 测量记录。第一行成功，第二行首部超时，第三行恢复。同一尝试只出现一次，失败记录的吞吐量为空。调整首部等待后，`headers_ms` 和 `first_body_ms` 给出首部与正文首字节各自的时刻。[三次请求](experiments/evidence/http-delay/mixed.jsonl) · [首部延迟对照](experiments/evidence/http-delay/result.json)
 - 打开无线回调 CSV。前三列依次是事件、业务序号和仿真时刻（微秒）。同序号的 RX 时刻减去 TX 时刻就是这包的 RTT。冷启动样本的序号 0 在 2,000,000 µs 发出，2,006,756 µs 收回，RTT 为 6.756 ms。接着与只预填 ARP 的同序号对照。[冷启动回调](experiments/evidence/wifi/cold/callbacks.csv) · [ARP 预热回调](experiments/evidence/wifi/arp-only/callbacks.csv)
+
+![实验19冷启动和两种预热下的模拟RTT](delivery/图表/19-无线RTT.png)
+
+重建以上两张报告插图只需已保存的数据、Python、Matplotlib 和本机中文字体（例如微软雅黑或 Noto Sans CJK SC）。运行以下命令会输出两张 300 dpi PNG 和含逐样本数值、数据摘要及计算口径的 JSON。[制图源码](tools/build_figures.py) · [图表数据](delivery/图表/figure-data.json)
+
+```sh
+python -m pip install matplotlib
+python tools/build_figures.py --output runtime/figures
+```
 
 ## 逐题核对公开练习
 
