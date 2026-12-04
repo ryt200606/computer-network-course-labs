@@ -1,5 +1,7 @@
 # 协议复核与可重复的隔离拓扑
 
+对照报告阅读时，从[逐题索引](../course/README.md)找到协议，再进[字段解析](packets.py)、[历史记录判定](review.py)或[分片和 ACK 教学分析](teaching.py)。需要查看采集流程时，读[隔离网络执行器](live.py)。现成的[逐次下载记录](evidence/shaping/measurements.jsonl)可直接复算。
+
 `python tools/summarize_rates.py` 从默认的 `network/evidence/shaping/measurements.jsonl` 读取 40 次实测，按服务器实现、带宽档位与轮次配对，重算成功率、中位有效吞吐和高低速比。输入记录中有状态码、预期与实际字节数、首部到达时间、首包时间、总时长和正文 SHA-256。标准库可以完成这项复核。
 
 ## 运行隔离实验

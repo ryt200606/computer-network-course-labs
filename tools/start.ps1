@@ -1,5 +1,15 @@
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
+if (!(Test-Path -LiteralPath 'frontend\dist\index.html' -PathType Leaf)) {
+    if (!(Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
+        throw 'Install Node.js 22.12 or newer with npm, then start the workbench again.'
+    }
+    Write-Host 'Preparing the browser workbench for the first launch...'
+    & npm.cmd --prefix frontend ci --no-audit --no-fund
+    if ($LASTEXITCODE -ne 0) { throw 'Unable to install the frontend dependencies from package-lock.json.' }
+    & npm.cmd --prefix frontend run build
+    if ($LASTEXITCODE -ne 0) { throw 'Unable to build the browser workbench.' }
+}
 $python = Join-Path (Get-Location) '.venv\Scripts\python.exe'
 if (!(Test-Path -LiteralPath $python)) {
     & py -3.13 -m venv .venv
