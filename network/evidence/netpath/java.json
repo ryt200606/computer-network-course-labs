@@ -1,0 +1,13 @@
+{
+  "attempt": 1,
+  "ok": true,
+  "status": 200,
+  "expected_body_bytes": 65536,
+  "read_body_bytes": 65536,
+  "headers_ms": 36.445176,
+  "first_body_ms": 36.491994,
+  "total_ms": 44.481908,
+  "goodput_mbps": 11.786544768,
+  "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2",
+  "error": null
+}

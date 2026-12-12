@@ -26,8 +26,10 @@ HTTP 与组播使用 JDK 17 的 java 和 javac。HTTP 在回环上测完整、�
 
 安装 `requirements-apps.txt` 后运行 `python -m experiments.live iris runtime/iris-demo '{"k":5}'`。公开版附带独立编写的 Iris 页面，使用 scikit-learn 的示例数据。这条命令用 Streamlit AppTest 建立两个会话，分别修改控件，并核对参考分类和准确率。要在真实浏览器中检查会话隔离并保存截图，可按[双浏览器操作步骤](../docs/复现实验.md#iris-browsers)运行[浏览器检查脚本](browser_iris.mjs)。历史的浏览器控件数值与分类摘要见 `experiments/evidence/iris/browser/public-checks.json`，该摘要来源于此前教师版本的两会话实验。
 
-持有相同课程归档的教师可运行 `python tools/restore_private_iris.py 教师归档.zip`，脚本只将匹配既定 SHA-256 的页面保存到本地 `runtime/instructor-iris.py`。设置 `NETLAB_IRIS_APP` 为这个文件的绝对路径即可让 AppTest 选择教师页面。
+课程原版页面的操作结果见报告，本仓库的公开版可以独立运行。
 
 ## 仿真与字段
 
 `python -m experiments.live wifi runtime/wifi-demo '{"count":5}'` 在 Linux 或 WSL 使用 ns-3、g++ 和 TShark，按相同序号匹配应用层发送与接收。公开的 `evidence/wifi/cold/callbacks.csv` 和 `evidence/wifi/arp-only/callbacks.csv` 可在无仿真工具时比较冷启动与地址解析预热。每行依次为事件、序号、模拟时钟微秒和应用字节数。ns-3 示例源码 `wireless/course-simple-adhoc.cc` 的版权与 GPL-2.0-only 标记保留在文件头，许可证全文见同目录 `COPYING.GPL-2`。
+
+[固定速率补测](wireless/rate_control/README.md)比较默认速率与两个固定档。按 [300 对 Echo](evidence/wifi-rate-control/packets.csv) 可复核应用回调、三节点抓包和首帧速率。

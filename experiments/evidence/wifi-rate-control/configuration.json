@@ -1,0 +1,28 @@
+{
+  "ns3": "3.41",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "baseline_sha256_lf": "0be65319c17f7258644b1cd4be7c5ce962786f6a7f011167d003285e2a3246c0",
+  "derived_source_sha256": "746cbf09c1e16085601883b23d5ad08ce48aaf73a6138dab8521dd211adb76eb",
+  "station_manager": {
+    "default": "ns3::IdealWifiManager",
+    "HtMcs0": "ns3::ConstantRateWifiManager",
+    "HtMcs7": "ns3::ConstantRateWifiManager"
+  },
+  "seed": 1,
+  "runs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "count": 5,
+  "payload_bytes": 1024,
+  "udp_port": 9,
+  "stop_seconds": 8
+}

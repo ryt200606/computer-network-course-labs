@@ -8,3 +8,4 @@ network/evidence/** -text
 *.pdf binary
 *.pcap* binary
 *.png binary
+delivery/复核数据/** -text
