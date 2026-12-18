@@ -1,0 +1,6 @@
+frame,direction,flags,seq_rel,ack_rel,tcp_payload_B
+2121,C-S,SYN,0,,0
+2125,S-C,SYN+ACK,0,1,0
+3161,S-C,ACK,177613,936,536
+3162,C-S,ACK,936,177613,0
+3163,C-S,ACK,936,178149,0

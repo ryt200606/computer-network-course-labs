@@ -1,34 +1,38 @@
 # 计算机网络课程实验
 
-本仓库收录《计算机网络课程实验报告》的源码、部分观测数据和复算脚本。题号与报告目录一致，01–04 为路由与交换，05–14 为协议分析，15–18 为网络开发，19 为 ns-3 无线仿真。
+**[实验报告 PDF（44 页）](docs/report.pdf)　·　[在线阅读全文](docs/report.md)　·　[19 项实验与源码](course/README.md)　·　[图表与实测记录](delivery/README.md)**
 
-[按题号查阅 19 项实验](course/README.md)　·　[图表与原始记录](delivery/README.md)　·　[复现实验](docs/复现实验.md)　·　[源码导读](docs/README.md)
+提交版的 27 处源码与数据引用固定在[原始实验版本 8127910](https://github.com/ryt200606/computer-network-course-labs/tree/81279105f65cbd6d6edf0d99a78f360a3a66a054)。本页和公开报告链接到当前版本，沿用相同的实验编号、原始数据与页码。
 
-## 从报告中的三个问题开始
+同一个 HTTP 请求，从发出 GET 到看见状态行用了 **4.176 ms**，到收齐 89 B 正文用了 **52.930 ms**。两种读数都来自同一条 TCP 流。打开[实验 05 的逐帧记录](delivery/frames/05.csv)，对比第 4、6、8 帧，即可看到两个计时终点的区别。
 
-| 问题 | 观测结果 | 数据与方法 |
-| --- | --- | --- |
-| 实验 06、09、11、12 与综合讨论 · 怎样认出路由器转发的同一个 SYN？ | 两侧第 5 帧的初始序号均为 407005766，源和目的 IP 保持不变，MAC 地址改变，TTL 由 64 减为 63。 | [客户端抓包](network/evidence/netpath/client-path.pcap) · [服务端抓包](network/evidence/netpath/server-path.pcap) · [字段对照](delivery/复核数据/复核结果.json) |
-| 实验 17 · 限速翻倍，8 MiB 文件的有效吞吐如何变化？ | 两种服务各做 10 对测量。20 与 10 Mbit/s 同轮吞吐比的中位数分别为 1.9877 和 1.9902。 | [40 次下载](network/evidence/shaping/measurements.jsonl) · [20 对结果](delivery/复核数据/17-限速配对.csv) · [Java 客户端](experiments/java/HttpMeasure.java) |
-| 实验 19 · 已经预填 ARP，为什么首包还慢 2.440 ms？ | 在此仿真中，去程与回程合计解释了差值的 99.34%。将两组数据帧固定在同一档后，首包差值的绝对值降至 8 μs。 | [四个时刻](delivery/复核数据/19-首包四时刻.csv) · [固定速率对照](experiments/wireless/rate_control/README.md) · [300 对 Echo](experiments/evidence/wifi-rate-control/packets.csv) |
+## 按报告查实验
 
-![首包在应用发送、无线去程、服务端收发和无线回程的时间分布](delivery/复核数据/19-首包RTT分解.png)
+| 部分 | 题号与正文 | 可以核对的问题 | 依据 |
+|---|---|---|---|
+| 路由器与交换机 | [01–04](docs/report.md#lab-01) · 第 5–14 页 | 四种路由配置均收到 40/40 个应答，RouterA 各次匹配了哪种路由？ | [三台设备的选路记录](docs/report.md#lab-03) · [判读代码](network/review.py#L57) |
+| Wireshark 协议分析 | [05–14](docs/report.md#lab-05) · 第 15–30 页 | 同样传输 5,000 B，TCP 多出的 708 B 分别用在哪里？ | [六项实验的 51 帧摘录](delivery/frames/README.md) · [字节分解](docs/report.md#lab-10) |
+| 网络开发 | [15–18](docs/report.md#lab-15) · 第 31–39 页 | 同一份 8 MiB 文件，限速从 10 提至 20 Mbit/s 后有效吞吐量如何变化？ | [40 次下载](network/evidence/shaping/measurements.jsonl) · [20 对结果](delivery/复核数据/17-限速配对.csv) |
+| ns-3 无线仿真 | [19](docs/report.md#lab-19) · 第 40–43 页 | 两组都已有 ARP 记录，首包往返时间为什么仍差 2.440 ms？ | [分段时刻](delivery/复核数据/19-首包四时刻.csv) · [固定速率对照](experiments/wireless/rate_control/README.md) |
+| 综合讨论 | [第 44 页](docs/report.md#discussion) | 怎样确认路由器两侧看到的是同一个 SYN？ | [客户端抓包](network/evidence/netpath/client-path.pcap) · [服务端抓包](network/evidence/netpath/server-path.pcap) · [客户端日志](network/evidence/netpath/java.json) |
 
-## 在本地核对数字
+## 无线首包的 2.440 ms 差值
 
-下载仓库并进入根目录。以下三项检查只需 Python 3.11 或更高版本的标准库，无需重新抓包、编译 ns-3 或启动网页。
+![图 19-4　首包往返时间分解，单位为毫秒](docs/figures/fig-19-4.png)
 
-```sh
-git clone https://github.com/ryt200606/computer-network-course-labs.git
-cd computer-network-course-labs
-python -B tools/make_report_evidence.py --check
-python -B experiments/wireless/rate_control/verify.py
-python -B -m course.check
-```
+同一组三节点仿真中，仅预填 ARP 时首包 RTT 为 2.920 ms，先交换 UDP 时为 0.480 ms。去程和回程各相差 1.212 ms，合计占总差值的 99.34%。固定 HtMcs0 或 HtMcs7 后，配对差值分别缩至 +8 μs 和 −8 μs。固定速率时也更换了速率管理器，结果仅适用于这组仿真条件。[图 19-4 与分析](docs/report.md#fig-19-4) · [300 对 Echo 记录](experiments/evidence/wifi-rate-control/packets.csv)
 
-1. [报告数据复算](tools/make_report_evidence.py)核对实验 05 的时间差、一次跨网段下载、两档限速测量和原两轮无线首包。第 05 项只提供[三个帧号和相对时间](delivery/复核数据/05-HTTP相对时刻.csv)。
-2. [固定速率复核](experiments/wireless/rate_control/verify.py)读取 60 组回调和 180 份无线抓包，按业务序号配对，检查 MCS、收发时刻和载荷长度。
-3. [逐题回放](course/README.md)检查 19 项公开输入。01–13 使用构造样例说明判读方法，14–18 使用受控实验的公开字段，19 使用仿真回调。课堂截图与原题作答见报告，课程教材和历史抓包未整包公开。
+## 离线复核
+
+下载仓库后，在根目录使用 Python 3.11 或更高版本运行以下命令。仅需标准库，无需启动网页、抓包或安装 ns-3。
+
+~~~sh
+python -B -X utf8 tools/verify.py
+~~~
+
+[核验程序](tools/verify.py)按顺序检查报告目录和仓库链接、[逐帧字段](delivery/frames/check.py)、[应用与仿真数据](tools/verify_evidence.py)以及[19 项工作台回放](course/check.py)。文件摘要见[报告和插图清单](delivery/report.sha256)。任何一步失败都会返回非零退出码。
+
+报告保留课堂操作结果、补测与仿真记录。工作台的 01–13 使用[单独构造的练习输入](course/public_cases.json)，14–18 读取公开测量记录或摘录，19 读取仿真回调。工作台样例中的帧号和地址只用于该次练习。仓库不分发课程教材、整包课堂抓包和个人信息。
 
 ## 打开浏览器工作台
 
@@ -42,5 +46,5 @@ Windows 安装 64 位 Python 3.13（含 `py` 启动器）和 Node.js 22.12 或�
 | [network/](network/README.md) | 帧与协议解析、Cisco 记录复核、Linux 隔离拓扑、逐次下载记录 |
 | [experiments/](experiments/README.md) | Python Web、Java、邮件、Streamlit、ns-3 实现与各自的观测文件 |
 | [frontend/](frontend/README.md) · [backend/](backend/README.md) | 学生工作台、教师评阅页面、运行 API、任务队列及证据存取 |
-| [delivery/](delivery/README.md) · [tools/](tools/) | 报告插图、图表数据，以及启动、复算和制图脚本 |
-| [docs/](docs/README.md) | 源码导读与本机实操指南 |
+| [delivery/](delivery/README.md) · [tools/](tools/) | 逐帧摘录、报告图表数据、离线核验与制图脚本 |
+| [docs/](docs/README.md) | 公开版报告、源码导读与本机实操指南 |

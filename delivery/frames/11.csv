@@ -1,0 +1,7 @@
+frame,relative_ns,client_port,event,tcp_payload_B,content_length_B
+69,35926536,44608,GET_a.svg,86,
+71,35938775,44616,GET_b.svg,86,
+73,288458406,44616,headers_200,160,41
+75,288499306,44616,body,41,
+80,289302359,44608,headers_200,160,41
+82,289317976,44608,body,41,
